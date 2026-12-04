@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np 
 
 
 def build_merged(train_imp):
@@ -56,3 +57,80 @@ def numpy_tables(merged):
     mean_matrix = sums / counts
 
     return cities, weathers, pct_late, mean_matrix
+
+def skewness_table(merged):
+    rows = []
+    for col in ["delivery_time_min", "order_value_inr"]:
+        values = merged[col]
+        rows.append(
+            {
+                "column": col,
+                "skew_before_log": values.skew(),
+                "skew_after_log": np.log1p(values).skew(),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def top_correlations(merged, target="delivery_time_min", top_n=3):
+    numeric = merged.select_dtypes(include="number")
+    drop_cols = [target, "order_id", "customer_id", "restaurant_id"]
+    numeric = numeric.drop(columns=[c for c in drop_cols if c in numeric.columns])
+    corr = numeric.corrwith(merged[target])
+    order = corr.abs().sort_values(ascending=False).index[:top_n]
+    return corr[order].reset_index().rename(columns={"index": "feature", 0: "correlation"})
+
+def data_quality_table(raw):
+    from src.cleaning import remove_duplicates, standardise_strings, correct_types
+
+    df = remove_duplicates(raw)
+    std = standardise_strings(df)
+    typed = correct_types(std)
+
+    zero_items = int((df["items"] == 0).sum())
+    neg_dist = int((df["distance_km"] < 0).sum())
+    impossible = int(((df["items"] == 0) | (df["distance_km"] < 0)).sum())
+
+    weather_na = df["weather"].astype(str).str.strip() == "NA"
+    incomplete = (
+        df[["distance_km", "prep_time_min", "rider_load"]].isna().any(axis=1)
+        | df["weather"].isna()
+        | weather_na
+    )
+
+    slash_dates = int(df["order_ts"].astype(str).str.contains("/").sum())
+    bad_city = int((df["city"] != std["city"]).sum())
+    text_values = int(df["order_value_inr"].astype(str).str.contains("INR").sum())
+
+    outside = (typed["order_ts"] < pd.Timestamp("2026-01-01 00:00")) | (
+        typed["order_ts"] > pd.Timestamp("2026-04-30 23:59")
+    )
+    future = typed["order_ts"] > pd.Timestamp.now()
+
+    rows = [
+        {
+            "dimension": "accuracy",
+            "defect": f"{zero_items} orders with 0 items, {neg_dist} with negative distance",
+            "rows_affected": impossible,
+            "fixed_in": "cleaning step 4",
+        },
+        {
+            "dimension": "completeness",
+            "defect": f"missing distance, prep time, rider load or weather; {int(weather_na.sum())} with text NA",
+            "rows_affected": int(incomplete.sum()),
+            "fixed_in": "cleaning step 2 (NA) and imputation",
+        },
+        {
+            "dimension": "consistency",
+            "defect": f"{slash_dates} day-first dates, {bad_city} city spelling/case issues, {text_values} order values stored as text",
+            "rows_affected": slash_dates + bad_city + text_values,
+            "fixed_in": "cleaning steps 2 and 3",
+        },
+        {
+            "dimension": "timeliness",
+            "defect": "timestamps outside 1 Jan to 30 Apr 2026 or in the future",
+            "rows_affected": int((outside | future).sum()),
+            "fixed_in": "none needed",
+        },
+    ]
+    return pd.DataFrame(rows)
