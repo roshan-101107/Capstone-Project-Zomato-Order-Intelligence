@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+from sklearn.model_selection import train_test_split
 
 
 def load_raw_orders():
@@ -75,3 +76,40 @@ def assert_clean(df):
     assert df["order_ts"].min() >= pd.Timestamp("2026-01-01 00:00"), "date before window"
     assert df["order_ts"].max() <= pd.Timestamp("2026-04-30 23:59"), "date after window"
     assert pd.api.types.is_numeric_dtype(df["order_value_inr"]), "order value not numeric"
+
+def split_orders(df):
+    train, test = train_test_split(
+        df, test_size=0.2, random_state=42, stratify=df["cancelled"]
+    )
+    return train.reset_index(drop=True), test.reset_index(drop=True)
+
+
+def flag_outliers(train, test):
+    q1 = train["order_value_inr"].quantile(0.25)
+    q3 = train["order_value_inr"].quantile(0.75)
+    iqr = q3 - q1
+    low = q1 - 1.5 * iqr
+    high = q3 + 1.5 * iqr
+
+    train = train.copy()
+    test = test.copy()
+    for part in (train, test):
+        part["is_value_outlier"] = (
+            (part["order_value_inr"] < low) | (part["order_value_inr"] > high)
+        ).astype(int)
+
+    return train, test, low, high
+
+def impute_train_test(train, test):
+    numeric_cols = ["distance_km", "prep_time_min", "rider_load"]
+    fill_values = {col: train[col].median() for col in numeric_cols}
+    fill_values["weather"] = train["weather"].mode()[0]
+
+    train_imp = train.fillna(fill_values)
+    test_imp = test.fillna(fill_values)
+
+    check_cols = numeric_cols + ["weather"]
+    assert train_imp[check_cols].isna().sum().sum() == 0, "train still has missing values"
+    assert test_imp[check_cols].isna().sum().sum() == 0, "test still has missing values"
+
+    return train_imp, test_imp, fill_values
