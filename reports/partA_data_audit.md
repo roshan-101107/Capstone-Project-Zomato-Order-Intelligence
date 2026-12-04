@@ -79,3 +79,91 @@ Mean delivery time matrix (rows = city, columns = weather):
 | Pune | 51.621 | 67.694 | 57.215 |
 
 Maximum absolute difference from pandas: percentages 0.0, matrix 2.842170943040401e-14. Both are below 1e-6.
+
+## 6. Exploratory analysis (training set only)
+
+### 6a. Skewness before and after a log transform
+
+| column | skew_before_log | skew_after_log |
+|---|---|---|
+| delivery_time_min | 0.7173 | -0.073 |
+| order_value_inr | 10.5778 | 0.6741 |
+
+### 6b. The three features most correlated with delivery_time_min
+
+| feature | correlation |
+|---|---|
+| distance_km | 0.782 |
+| prep_time_min | 0.3703 |
+| avg_prep_min | 0.331 |
+
+## 7. Data-quality table
+
+| dimension | defect | rows_affected | fixed_in |
+|---|---|---|---|
+| accuracy | 25 orders with 0 items, 15 with negative distance | 40 | cleaning step 4 |
+| completeness | missing distance, prep time, rider load or weather; 240 with text NA | 1382 | cleaning step 2 (NA) and imputation |
+| consistency | 2400 day-first dates, 1438 city spelling/case issues, 1200 order values stored as text | 5038 | cleaning steps 2 and 3 |
+| timeliness | timestamps outside 1 Jan to 30 Apr 2026 or in the future | 0 | none needed |
+
+Note: the consistency total adds three defect counts that can overlap, so it is not a count of distinct rows.
+
+## 8. Hypothesis tests (training set only, significance level 0.05)
+
+### Test 1: delivery time, rain vs clear
+
+- H0: mean delivery time is the same in clear and rainy weather.
+- H1: mean delivery time differs between clear and rainy weather.
+- Shapiro-Wilk p-values on 500-row samples: clear 2.17e-09, rain 9.23e-06. Both normal: False.
+- Test used: Mann-Whitney U test.
+- Test statistic: 89128.5000.
+- p-value: 4e-15.
+- Sample means: clear 51.50 min, rain 58.28 min.
+- Significant at 0.05: True.
+
+### Test 2: delivery time across the five cities
+
+- H0: mean delivery time is the same in all five cities.
+- H1: at least one city has a different mean delivery time.
+- Test used: Kruskal-Wallis.
+- Test statistic: 2.9936.
+- p-value: 0.559.
+- City means: {'Bengaluru': 54.114, 'Delhi': 53.734, 'Hyderabad': 53.51, 'Mumbai': 54.0, 'Pune': 54.169}.
+- Significant at 0.05: False.
+
+### Test 3: payment mode and cancellation (chi-square test of independence)
+
+- H0: payment mode and cancellation are independent.
+- H1: payment mode and cancellation are associated.
+
+Observed frequencies:
+
+| payment_mode | 0 | 1 |
+|---|---|---|
+| card | 1841 | 96 |
+| cod | 1574 | 247 |
+| upi | 4653 | 245 |
+| wallet | 874 | 38 |
+
+Expected frequencies under independence:
+
+| payment_mode | 0 | 1 |
+|---|---|---|
+| card | 1810.27 | 126.73 |
+| cod | 1701.86 | 119.14 |
+| upi | 4577.54 | 320.46 |
+| wallet | 852.33 | 59.67 |
+
+- Test statistic (chi-square): 182.2249 with 3 degrees of freedom.
+- p-value: 2.92e-39.
+- Significant at 0.05: True.
+
+### Test 4: 95 percent confidence interval for mean delivery time
+
+- n = 9568, mean = 53.9166, standard deviation = 14.5575.
+- Margin = 1.96 x s / sqrt(n) = 0.2917.
+- 95 percent interval: 53.6249 to 54.2083 minutes.
+
+## 9. My interpretation
+
+
