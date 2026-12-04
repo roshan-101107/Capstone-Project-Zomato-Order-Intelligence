@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np 
+from scipy import stats
 
 
 def build_merged(train_imp):
@@ -35,7 +36,8 @@ def late_share_by_city(merged):
     late = merged["delivery_time_min"] > 60
     return (late.groupby(merged["city"]).mean() * 100).reset_index(name="pct_over_60")
 
-import numpy as np
+
+
 
 
 def numpy_tables(merged):
@@ -134,3 +136,83 @@ def data_quality_table(raw):
         },
     ]
     return pd.DataFrame(rows)
+
+def test_rain_vs_clear(train_imp):
+    clear = train_imp.loc[train_imp["weather"] == "clear", "delivery_time_min"]
+    rain = train_imp.loc[train_imp["weather"] == "rain", "delivery_time_min"]
+    clear_s = clear.sample(500, random_state=42)
+    rain_s = rain.sample(500, random_state=42)
+
+    p_clear = stats.shapiro(clear_s).pvalue
+    p_rain = stats.shapiro(rain_s).pvalue
+    both_normal = (p_clear > 0.05) and (p_rain > 0.05)
+
+    if both_normal:
+        name = "independent two-sample t-test"
+        result = stats.ttest_ind(clear_s, rain_s)
+    else:
+        name = "Mann-Whitney U test"
+        result = stats.mannwhitneyu(clear_s, rain_s)
+
+    return {
+        "shapiro_p_clear": p_clear,
+        "shapiro_p_rain": p_rain,
+        "both_normal": both_normal,
+        "test_used": name,
+        "statistic": float(result.statistic),
+        "p_value": float(result.pvalue),
+        "mean_clear": float(clear_s.mean()),
+        "mean_rain": float(rain_s.mean()),
+        "significant": bool(result.pvalue < 0.05),
+    }
+
+def test_city_means(train_imp, use_anova):
+    groups = [
+        g["delivery_time_min"].to_numpy()
+        for _, g in train_imp.groupby("city")
+    ]
+    if use_anova:
+        name = "one-way ANOVA"
+        result = stats.f_oneway(*groups)
+    else:
+        name = "Kruskal-Wallis"
+        result = stats.kruskal(*groups)
+
+    means = train_imp.groupby("city")["delivery_time_min"].mean().round(3).to_dict()
+    return {
+        "test_used": name,
+        "statistic": float(result.statistic),
+        "p_value": float(result.pvalue),
+        "city_means": means,
+        "significant": bool(result.pvalue < 0.05),
+    }
+
+def test_payment_vs_cancel(train_imp):
+    observed = pd.crosstab(train_imp["payment_mode"], train_imp["cancelled"])
+    chi2, p_value, dof, expected = stats.chi2_contingency(observed)
+    expected = pd.DataFrame(
+        expected, index=observed.index, columns=observed.columns
+    ).round(2)
+    return {
+        "observed": observed,
+        "expected": expected,
+        "chi2": float(chi2),
+        "dof": int(dof),
+        "p_value": float(p_value),
+        "significant": bool(p_value < 0.05),
+    }
+
+def confidence_interval_mean(train_imp):
+    x = train_imp["delivery_time_min"]
+    n = len(x)
+    mean = x.mean()
+    s = x.std(ddof=1)
+    margin = 1.96 * s / np.sqrt(n)
+    return {
+        "n": n,
+        "mean": float(mean),
+        "std": float(s),
+        "margin": float(margin),
+        "ci_low": float(mean - margin),
+        "ci_high": float(mean + margin),
+    }
