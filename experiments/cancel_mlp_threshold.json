@@ -1,0 +1,4 @@
+{
+ "threshold": 0.64,
+ "chosen_on": "validation split predictions"
+}
