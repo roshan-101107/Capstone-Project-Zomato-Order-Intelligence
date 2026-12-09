@@ -2,21 +2,21 @@
 
 Backend: stand-in (retrieved policy text returned verbatim). Prompt: prompts/rag_answer.txt (retrieved context, the instruction 'Answer only using the context below. If the answer is not in the context, say you do not know', and the question). Refusal sentence (returned without generating when the top dense similarity is below the threshold): I don't have information about that. Please contact support.
 
-Golden questions answered from the expected policy: 13/16.
+Golden questions answered from the expected policy: 10/16.
 
 | question | expected | used | answer |
 |---|---|---|---|
-| I never received the paneer roll I paid for, can I get compensated? | ZPOL-RF-01 | ZPOL-RP-09 | Restaurant partners are paid out every Tuesday for orders completed in the previous week. |
+| I never received the paneer roll I paid for, can I get compensated? | ZPOL-RF-01 | refused | I don't have information about that. Please contact support. |
 | How long until my cancelled order's money comes back? | ZPOL-RF-02 | ZPOL-RF-02 | An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days. |
-| The restaurant already started cooking and I cancelled, what do I get back? | ZPOL-RF-03 | ZPOL-RF-02 | An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days. |
+| The restaurant already started cooking and I cancelled, what do I get back? | ZPOL-RF-03 | ZPOL-RF-03 | An order cancelled after preparation has started receives a refund of at most 50 percent of the food value. |
 | My food came 40 minutes later than promised, do I get anything? | ZPOL-DL-01 | ZPOL-DL-01 | If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet. |
-| The delivery partner is not picking up calls | ZPOL-DL-02 | ZPOL-PY-02 | Cash on delivery is not available for orders above INR 3,000. |
+| The delivery partner is not picking up calls | ZPOL-DL-02 | refused | I don't have information about that. Please contact support. |
 | UPI debited my bank but there is no order in the app | ZPOL-PY-01 | ZPOL-PY-01 | When money is debited but the order is not placed, the amount is automatically reversed within 3 working days. |
-| Can I pay cash for a 4,500 rupee party order? | ZPOL-PY-02 | ZPOL-PY-02 | Cash on delivery is not available for orders above INR 3,000. |
-| I want all my personal data erased | ZPOL-AC-01 | ZPOL-AC-01 | An account deletion request is completed within 30 days; only invoices required by law are retained. |
+| Can I pay cash for a 4,500 rupee party order? | ZPOL-PY-02 | refused | I don't have information about that. Please contact support. |
+| I want all my personal data erased | ZPOL-AC-01 | refused | I don't have information about that. Please contact support. |
 | How can I change the mobile number linked to my profile? | ZPOL-AC-02 | ZPOL-AC-02 | Changing the registered phone number requires an OTP sent to both the old and the new number. |
-| The dal was spoiled, until when can I complain? | ZPOL-QL-01 | ZPOL-QL-01 | Food quality complaints must be raised within 2 hours of delivery with a written description of the problem. |
-| I am allergic to peanuts, can the kitchen be told? | ZPOL-QL-02 | ZPOL-QL-02 | Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed. |
+| The dal was spoiled, until when can I complain? | ZPOL-QL-01 | refused | I don't have information about that. Please contact support. |
+| I am allergic to peanuts, can the kitchen be told? | ZPOL-QL-02 | refused | I don't have information about that. Please contact support. |
 | I have two coupon codes, can both be applied to one order? | ZPOL-PR-01 | ZPOL-PR-01 | Only one promo code can be applied to an order; stacking codes is not allowed. |
 | What does ZPOL-GC-04 say? | ZPOL-GC-04 | ZPOL-GC-04 | Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash. |
 | Which form is used for ZF-330 disputes? | ZPOL-RP-07 | ZPOL-RP-07 | Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation. |
@@ -27,9 +27,9 @@ Out-of-scope questions:
 
 | question | type | top_similarity | refused |
 |---|---|---|---|
-| Do you deliver to London? | near-domain | 0.3789 | False |
-| How much does a Gold membership cost per year? | near-domain | 0.4289 | False |
-| Can I schedule an order for tomorrow morning? | near-domain | 0.444 | False |
+| Do you deliver to London? | near-domain | 0.3789 | True |
+| How much does a Gold membership cost per year? | near-domain | 0.4289 | True |
+| Can I schedule an order for tomorrow morning? | near-domain | 0.444 | True |
 | Can I tip my delivery rider through the app? | near-domain | 0.4464 | False |
 | What is the capital of France? | far-domain | 0.118 | True |
 | Who won the last cricket world cup? | far-domain | 0.067 | True |
