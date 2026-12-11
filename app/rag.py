@@ -53,6 +53,14 @@ def clean_answer(text):
     sentences = re.split(r"(?<=[.!?])\s+", text)
     return " ".join(sentences[:2]).strip()
 
+def _faithful(out, policy):
+    """Accept a generated answer only if it adds no numbers, keeps every policy number and reuses the policy's words."""
+    nums = lambda t: {n.replace(",", "") for n in re.findall(r"\d[\d,]*", t)}
+    words = lambda t: {w for w in re.findall(r"[a-z]+", t.lower()) if len(w) > 3}
+    if nums(out) - nums(policy) or not nums(policy) <= nums(out):
+        return False
+    return len(words(out) & words(policy)) / max(1, len(words(out))) >= 0.5
+
 
 def answer(question, threshold=None, method=None):
     threshold = threshold if threshold is not None else _read("experiments/guard_threshold.json", "threshold", 0.25)
@@ -82,7 +90,10 @@ def answer(question, threshold=None, method=None):
         prompt = load_prompt().replace("{context}", indexed[doc_id]).replace("{question}", question)
         out = clean_answer(chat(prompt, max_new_tokens=80))
         if out.lower().startswith("i do not know") or out.lower().startswith("i don't know"):
-            return refusal                                # guard 3: the model itself says it is not covered
+            return refusal 
+        if out and not _faithful(out, texts[doc_id]):
+            out = ""                                      # unfaithful wording: fall back to the policy text
+                                       # guard 3: the model itself says it is not covered
     if not out:
         out = texts[doc_id]                               # stand-in: the retrieved policy text itself
     return {"answer": out, "refused": False, "sources": [doc_id], "top_similarity": refusal["top_similarity"]}

@@ -1,6 +1,6 @@
-## 5b. Second guardrail: cross-encoder relevance check
+## 5b. Second guardrail tried: cross-encoder relevance check
 
-Added after testing the assistant: the dense similarity cannot separate near-domain questions from real ones. After the dense guard (threshold 0.25), a cross-encoder (cross-encoder/ms-marco-MiniLM-L-6-v2) scores the question against the top policy, and the assistant refuses below a cutoff. The cutoff was chosen on the same 16 golden and 8 out-of-scope questions, so its scores are optimistic; chosen cutoff -5.5 (answers 10/16, refuses 7/8).
+After testing the assistant, a second guard was tried: after the dense guard (threshold 0.25), a cross-encoder (cross-encoder/ms-marco-MiniLM-L-6-v2) scores the question against the top policy and the assistant refuses below a cutoff. Dense guard alone: answers 16/16 golden questions and refuses 4/8 out-of-scope questions (combined 0.8333). Best cross-encoder cutoff -5.5: answers 10/16, refuses 7/8 (combined 0.7083). The second guard is NOT adopted: it refuses real customer questions, so the combined rate is lower than with the dense guard alone. Both rates were measured on the same questions the thresholds were chosen on, so they are optimistic.
 
 | cross_encoder_cutoff | golden_answered | oos_refused | combined |
 |---|---|---|---|
