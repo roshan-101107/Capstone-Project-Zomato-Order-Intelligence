@@ -46,3 +46,7 @@ Each model uses its own threshold chosen by cost without the test set: XGBoost 0
 |---|---|---|---|---|---|---|---|---|
 | XGBoost (Stage 2) | 0.58 | 0.3477 | 0.5987 | 0.2122 | 94 | 349 | 63 | 5349.1 |
 | Neural network (Stage 3) | 0.64 | 0.2593 | 0.4841 | 0.2331 | 76 | 250 | 81 | 5631.3 |
+
+## 6. Recommendation (my own words)
+
+I recommend serving the XGBoost model. On the same test set it has a higher PR-AUC (0.3477 against 0.2593) and finds more cancellations (recall 0.5987 against 0.4841). It is also cheaper to operate: 5,349.1 INR per 1,000 orders against 5,631.3 for the neural network, whereas flagging nothing would cost 7,876.3. The network has slightly higher precision, but it misses more cancellations, which are the expensive mistakes. XGBoost is easier to explain, since I could show SHAP contributions for individual orders, and it is also lighter to serve, because the network would add PyTorch to the API. I also tried a smaller learning rate with weight decay and cosine annealing, and neither improved validation PR-AUC, so the extra tuning was not worth it.

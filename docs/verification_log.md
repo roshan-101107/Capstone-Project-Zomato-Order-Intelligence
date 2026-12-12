@@ -1,6 +1,6 @@
 # Verification log
 
-Run on 11 December 2026 with Python 3.12.10 on Windows. Free-path choices: the language model was replaced by the deterministic stub (USE_STUB=1), embeddings all-MiniLM-L6-v2, cross-encoder ms-marco-MiniLM-L-6-v2, ChromaDB in-process.
+Run on 12 December 2026 with Python 3.12.10 on Windows. Free-path choices: the language model was replaced by the deterministic stub (USE_STUB=1), embeddings all-MiniLM-L6-v2, cross-encoder ms-marco-MiniLM-L-6-v2, ChromaDB in-process.
 
 Each section shows the command, its exit status and its output. Long outputs show the last lines only.
 
@@ -457,30 +457,30 @@ API and offline predictions agree within 1e-9 for 5 test rows
 injection attempt refused: I can't help with that request.
 ALL API CHECKS PASSED
 requests: 200 | errors: 0
-latency ms: P50 12.19 | P95 16.30 | P99 18.05 | mean 12.50
+latency ms: P50 12.02 | P95 16.76 | P99 19.61 | mean 12.73
 share of the last 100 cancel-risk predictions that were flagged: 0.24
 
 20 sample log lines:
-{"timestamp": "2026-12-11T15:40:05.607989+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 11.565}
-{"timestamp": "2026-12-11T15:40:05.627934+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 14.962}
-{"timestamp": "2026-12-11T15:40:05.643932+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.767}
-{"timestamp": "2026-12-11T15:40:05.660934+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 12.703}
-{"timestamp": "2026-12-11T15:40:05.678933+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 11.703}
-{"timestamp": "2026-12-11T15:40:05.694936+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 12.298}
-{"timestamp": "2026-12-11T15:40:05.710933+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 11.266}
-{"timestamp": "2026-12-11T15:40:05.727935+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 12.202}
-{"timestamp": "2026-12-11T15:40:05.743936+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 11.554}
-{"timestamp": "2026-12-11T15:40:05.760933+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 12.131}
-{"timestamp": "2026-12-11T15:40:05.776932+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 11.921}
-{"timestamp": "2026-12-11T15:40:05.796933+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 14.225}
-{"timestamp": "2026-12-11T15:40:05.811933+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 11.005}
-{"timestamp": "2026-12-11T15:40:05.831933+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 15.589}
-{"timestamp": "2026-12-11T15:40:05.847937+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 11.236}
-{"timestamp": "2026-12-11T15:40:05.864933+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 12.842}
-{"timestamp": "2026-12-11T15:40:05.881933+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 12.243}
-{"timestamp": "2026-12-11T15:40:05.899933+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 12.831}
-{"timestamp": "2026-12-11T15:40:05.914933+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 11.04}
-{"timestamp": "2026-12-11T15:40:05.931661+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 12.774}
+{"timestamp": "2026-12-12T06:12:26.004641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 15.823}
+{"timestamp": "2026-12-12T06:12:26.029641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 19.513}
+{"timestamp": "2026-12-12T06:12:26.046644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.771}
+{"timestamp": "2026-12-12T06:12:26.064645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 13.581}
+{"timestamp": "2026-12-12T06:12:26.082641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 12.931}
+{"timestamp": "2026-12-12T06:12:26.106644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 18.685}
+{"timestamp": "2026-12-12T06:12:26.123644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 12.633}
+{"timestamp": "2026-12-12T06:12:26.140645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 11.855}
+{"timestamp": "2026-12-12T06:12:26.155641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 10.922}
+{"timestamp": "2026-12-12T06:12:26.171645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 12.427}
+{"timestamp": "2026-12-12T06:12:26.187642+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 10.796}
+{"timestamp": "2026-12-12T06:12:26.203641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 11.595}
+{"timestamp": "2026-12-12T06:12:26.219644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 11.357}
+{"timestamp": "2026-12-12T06:12:26.235641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 11.747}
+{"timestamp": "2026-12-12T06:12:26.254641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 14.94}
+{"timestamp": "2026-12-12T06:12:26.271641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 11.946}
+{"timestamp": "2026-12-12T06:12:26.286645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 10.838}
+{"timestamp": "2026-12-12T06:12:26.303644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 11.824}
+{"timestamp": "2026-12-12T06:12:26.318645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 10.77}
+{"timestamp": "2026-12-12T06:12:26.335644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 11.88}
 wrote reports/partE_a_latency.md
 ```
 
@@ -608,4 +608,4 @@ wrote reports/partE_serving_and_responsible_ai.md
 
 ## Docker
 
-Docker could not be run on this machine, so the image build was not executed. The Dockerfile is committed and is graded by reading it. The same API was run locally with Uvicorn and checked with tests/api_checks.py (see above).
+Docker could not be run on this machine, so the image build was not executed. The Dockerfile is committed and is graded by reading it. Instead, the same API was started locally with Uvicorn (python -m uvicorn app.main:app --port 8765) and a GET request to /health returned: {"status":"ok"}. The endpoints themselves were checked in-process with FastAPI's test client in tests/api_checks.py (see above).

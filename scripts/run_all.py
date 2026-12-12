@@ -79,10 +79,22 @@ for group, label, cmd, expected, slow, keep in STEPS:
 # ---------- Docker ----------
 docker = subprocess.run("docker --version", shell=True, capture_output=True, text=True)
 if docker.returncode != 0:
+    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", "8765"], env=env,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    health = "no response"
+    for _ in range(60):
+        time.sleep(1)
+        try:
+            health = urllib.request.urlopen("http://127.0.0.1:8765/health", timeout=2).read().decode()
+            break
+        except Exception:
+            pass
+    server.terminate()
     log.append("\n## Docker\n\nDocker could not be run on this machine, so the image build was not executed. "
-               "The Dockerfile is committed and is graded by reading it. The same API was run locally with Uvicorn "
-               "and checked with tests/api_checks.py (see above).\n")
-    summary.append(("E", "docker", "not available", ""))
+               "The Dockerfile is committed and is graded by reading it. Instead, the same API was started locally "
+               "with Uvicorn (python -m uvicorn app.main:app --port 8765) and a GET request to /health returned: "
+               f"{health}. The endpoints themselves were checked in-process with FastAPI's test client in tests/api_checks.py (see above).\n")
+    summary.append(("E", "docker", "not available; API run with Uvicorn", health))
 elif args.docker:
     steps = [["docker", "build", "-t", "zomato-api", "."],
              ["docker", "run", "-d", "--name", "zomato-api-test", "-p", "8000:8000", "zomato-api"]]
