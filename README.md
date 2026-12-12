@@ -1,8 +1,75 @@
 # Zomato Order Intelligence Platform
 
-A capstone project that builds one end-to-end system on synthetic food-delivery data: a cleaned and audited order dataset, a delivery-time model, a cancellation-risk model with a neural-network challenger, customer segmentation and anomaly detection, a support assistant, and a served, monitored API. All data is synthetic and produced by `data/generate_data.py` (seed 2026).
+A capstone project that builds one end-to-end system on synthetic food-delivery data: an audited order dataset, a delivery-time (ETA) model, a cancellation-risk classifier with a neural-network challenger, customer segmentation, anomaly detection and a restaurant recommender, a retrieval-based support assistant with guardrails, and a served, monitored, fairness-checked API. All data is synthetic and produced by `data/generate_data.py` (seed 2026). No real Zomato data is used.
 
-Python version used: 3.12.10.
+## Free-path choices
+
+- **Environment:** Python 3.12.10 on Windows. Libraries are pinned in `requirements.txt` (CPU build of PyTorch).
+- **Language model:** the deterministic stub (`USE_STUB=1`) is used for ticket triage, answers and the judge, because the laptop could not run 200 generations with Qwen 2.5 0.5B in a reasonable time. Triage uses keyword rules, answers return the retrieved policy text verbatim, and the judge is an overlap-based scorer. This is a documented free fallback, not a generative model, and it ignores the prompts, so the zero-shot and few-shot prompts give identical results.
+- **Embeddings:** all-MiniLM-L6-v2 (384 dimensions), run locally.
+- **Re-ranker:** cross-encoder/ms-marco-MiniLM-L-6-v2.
+- **Vector store:** ChromaDB, in-process, cosine distance, in `chroma_store/` (git-ignored; rebuilt by `scripts/partD_build_index.py`).
+- **Docker:** Docker was not installed on the development laptop, so the image build was not executed. The Dockerfile is committed and is graded by reading it. The API was started locally with Uvicorn and its `/health` endpoint answered; the endpoints are checked with FastAPI's test client (see `docs/verification_log.md`).
+
+## Setup and reproduction (run from the repository root)
+
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # on Mac or Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Set the import path and the stub switch once per terminal. PowerShell: `$env:PYTHONPATH="."` and `$env:USE_STUB="1"`. Mac or Linux: prefix each command with `PYTHONPATH=. USE_STUB=1`.
+
+**One command runs everything in order and writes `docs/verification_log.md`:** `python scripts/run_all.py` (add `--quick` to skip the four slow training scripts and reuse the saved models, or `--docker` to also build the image). The individual commands, in order:
+
+| Step | Command | Prints (key result) |
+|---|---|---|
+| Data | `python data/generate_data.py` | 12400 rows, 12000 unique order ids, 400 duplicates |
+| A: clean, split, impute | `python scripts/partA_clean_and_audit.py` | cleaned row count 11960; train 9568, test 2392 |
+| A: EDA and tests | `python scripts/partA_eda_tests_report.py` | wrote sections 6 to 9 into the report |
+| B1: linear models | `python scripts/partB_eta_linear.py` | linear regression CV RMSE 5.416; Lasso, Ridge, ElasticNet and kNN tables |
+| B1: tree models | `python scripts/partB_eta_trees.py` | experiment log now has 13 runs |
+| B1: final ETA model | `python scripts/partB_eta_final.py` | FINAL test RMSE 5.584, 62.1 percent better than baseline |
+| B2: cancellation models | `python scripts/partB_cancel_models.py` | best by CV PR-AUC: XGBoost (near-tie with logistic regression) |
+| B2: threshold and SHAP | `python scripts/partB_cancel_final.py` | chosen threshold 0.58; SHAP additivity passed |
+| B3: neural network | `python scripts/partB_neural.py` | parameter counts equal; checkpoint reload passed; comparison table |
+| C: segments | `python scripts/partC_segments.py` | K = 3 chosen; PCA ratios sum to 1 |
+| C: anomalies | `python scripts/partC_anomalies.py` | z-score rule F1 1.0; isolation forest 0.975 |
+| C: recommender | `python scripts/partC_recommender.py` | RMSE 0.9853 item-based against 1.1826 global mean |
+| D: triage | `python scripts/partD_triage.py` | accuracy 1.00 for both prompts (stub) |
+| D: index | `python scripts/partD_build_index.py` | collection count 18; vectors unit length |
+| D: retrievers | `python scripts/partD_retrieval.py` | best retriever: re-ranked; chosen threshold 0.25 |
+| D: second guard | `python scripts/partD_guard2.py` | cross-encoder guard compared with dense-only; adopted: False |
+| D: answers | `python scripts/partD_answers.py` | 16 of 16 golden questions answered from the expected policy; 4 of 8 out-of-scope refused |
+| D: guards | `python scripts/partD_guards.py` | precision and recall per level; harmful-content and output-guard tables |
+| D: evaluation | `python scripts/partD_eval.py` | judge means; human against judge: mean absolute difference 0.12 |
+| E: API checks | `python tests/api_checks.py` | ALL API CHECKS PASSED |
+| E: latency | `python scripts/partE_latency.py` | P50, P95 and P99 over 200 requests |
+| E: release gates | `python mlops/pipeline_gates.py` | ALL GATES PASSED (exit 0); with `--break-column distance_km` it fails (exit 1) |
+| E: drift | `python mlops/drift.py` | no PSI above 0.2 unshifted; distance_km and weather above 0.2 shifted |
+| E: responsible AI | `python scripts/partE_responsible.py` | fairness table, privacy table, oversight bands |
+| E: Part E report | `python scripts/partE_build_report.py` | wrote the Part E report |
+
+## How to run the API
+
+1. Set the two variables above, then `uvicorn app.main:app --port 8000`.
+2. Open the `/docs` page of the server on your own machine to try the six endpoints (`/`, `/health`, `/info`, `/predict/eta`, `/predict/cancel-risk`, `/support/ask`).
+3. Docker: `docker build -t zomato-api .` then `docker run -p 8000:8000 zomato-api`. Inside the container `/support/ask` returns the refusal string, because the Chroma store and the model downloads are not in the image.
+4. Optional dashboard: `python -m pip install -r requirements-ui.txt`, then `streamlit run app/dashboard.py`.
+
+## Layout
+
+- `data/`: the unchanged generator, the generated files, the train and test splits, `oos_questions.json`
+- `src/`: reusable cleaning, features, modelling, retrieval, recommender and report helpers
+- `scripts/`: one reproducible entry point per stage (plus `run_all.py`)
+- `models/`: fitted pipelines, the threshold and the neural checkpoint (each under 25 MB)
+- `reports/`: the seven generated Part reports
+- `experiments/`: the experiment log and sweep results
+- `prompts/`: triage, answer and judge prompts
+- `app/`, `guardrails/`, `mlops/`: API and assistant, input and output guards, gates, monitoring and drift
+- `tests/`: executable API assertions
+- `docs/`: model cards, decision records, notes and the verification log
 
 ## Data dictionary: orders.csv (raw, deliberately dirty)
 
@@ -34,15 +101,13 @@ Python version used: 3.12.10.
 - `help_center.json`: 18 policy documents (doc_id, text).
 - `golden_set.json`: 16 questions, each with the expected_doc_id that answers it.
 - `anomaly_truth.csv`: order_id of the 120 orders with an injected abnormal basket; used only to score anomaly detectors in Part C.
+- `oos_questions.json`: 8 out-of-scope questions written for the guardrail sweep (Part D).
 
-## How to reproduce (run from the repository root)
+## Verification caveats
 
-Set the path first (PowerShell): `$env:PYTHONPATH="."`
-
-| Step | Command | What it prints |
-|---|---|---|
-| Generate data | `python data/generate_data.py` | 12400 rows, 400 duplicates, cancel rate 0.0653 |
-| Part A: clean, split, impute, report sections 1 to 5 | `python scripts/partA_clean_and_audit.py` | cleaned row count 11960, split 9568 / 2392 |
-| Part A: EDA, tests, report sections 6 to 9 | `python scripts/partA_eda_tests_report.py` | wrote sections 6 to 9 into the report |
-
-More steps will be added as each Part is built.
+- The language model is a stub, so the triage score of 1.00, the identical zero-shot and few-shot results and the 5.0 judge scores say little about a real model. Human grading and the judge agree closely (mean absolute difference 0.12) mainly because the stub returns the policy text itself.
+- An alias list in the answer step (for example, "delivery partner" means "rider") was written after seeing retrieval failures on the golden questions, so the 16 of 16 result is optimistic. The unaliased retrieval figures are in the retriever comparison.
+- All four near-domain out-of-scope questions (London, Gold membership, scheduling, tipping) are answered with the closest policy instead of refused, because their similarity overlaps with real questions. A second guard with a cross-encoder was tried and rejected, because it refused real customer questions.
+- Cancellation risk is only moderately predictable (test PR-AUC 0.348). The fairness selection ratio across cities is 0.7612, below 0.80, but each city has only 25 to 41 cancellations.
+- The ETA model is unreliable when distance is missing (RMSE 14.17 on 91 test orders), so the API requires `distance_km`.
+- The data is synthetic, so none of these figures describes real Zomato performance.
