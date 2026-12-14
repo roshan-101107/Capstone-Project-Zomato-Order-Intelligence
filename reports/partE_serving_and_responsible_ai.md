@@ -4,33 +4,33 @@
 
 | P50 ms | P95 ms | P99 ms |
 |---|---|---|
-| 12.02 | 16.76 | 19.61 |
+| 11.8 | 16.27 | 19.15 |
 
 Counter: 200 predictions, 0 errors. Gauge: 0.24 of the last 100 cancel-risk predictions were flagged.
 
 20 sample log lines (no request bodies or personal data):
 
 ```
-{"timestamp": "2026-12-12T06:12:26.004641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 15.823}
-{"timestamp": "2026-12-12T06:12:26.029641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 19.513}
-{"timestamp": "2026-12-12T06:12:26.046644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.771}
-{"timestamp": "2026-12-12T06:12:26.064645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 13.581}
-{"timestamp": "2026-12-12T06:12:26.082641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 12.931}
-{"timestamp": "2026-12-12T06:12:26.106644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 18.685}
-{"timestamp": "2026-12-12T06:12:26.123644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 12.633}
-{"timestamp": "2026-12-12T06:12:26.140645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 11.855}
-{"timestamp": "2026-12-12T06:12:26.155641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 10.922}
-{"timestamp": "2026-12-12T06:12:26.171645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 12.427}
-{"timestamp": "2026-12-12T06:12:26.187642+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 10.796}
-{"timestamp": "2026-12-12T06:12:26.203641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 11.595}
-{"timestamp": "2026-12-12T06:12:26.219644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 11.357}
-{"timestamp": "2026-12-12T06:12:26.235641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 11.747}
-{"timestamp": "2026-12-12T06:12:26.254641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 14.94}
-{"timestamp": "2026-12-12T06:12:26.271641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 11.946}
-{"timestamp": "2026-12-12T06:12:26.286645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 10.838}
-{"timestamp": "2026-12-12T06:12:26.303644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 11.824}
-{"timestamp": "2026-12-12T06:12:26.318645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 10.77}
-{"timestamp": "2026-12-12T06:12:26.335644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 11.88}
+{"timestamp": "2026-12-14T06:36:54.472783+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 10.983}
+{"timestamp": "2026-12-14T06:36:54.491784+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 14.357}
+{"timestamp": "2026-12-14T06:36:54.507789+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.333}
+{"timestamp": "2026-12-14T06:36:54.523789+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 12.194}
+{"timestamp": "2026-12-14T06:36:54.540792+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 12.114}
+{"timestamp": "2026-12-14T06:36:54.560791+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 15.12}
+{"timestamp": "2026-12-14T06:36:54.575796+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 10.956}
+{"timestamp": "2026-12-14T06:36:54.591797+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 12.03}
+{"timestamp": "2026-12-14T06:36:54.606801+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 10.711}
+{"timestamp": "2026-12-14T06:36:54.622797+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 11.696}
+{"timestamp": "2026-12-14T06:36:54.637800+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 10.893}
+{"timestamp": "2026-12-14T06:36:54.655800+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 13.481}
+{"timestamp": "2026-12-14T06:36:54.670805+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 10.747}
+{"timestamp": "2026-12-14T06:36:54.687804+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 12.113}
+{"timestamp": "2026-12-14T06:36:54.702808+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 10.784}
+{"timestamp": "2026-12-14T06:36:54.718810+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 12.023}
+{"timestamp": "2026-12-14T06:36:54.737808+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 14.753}
+{"timestamp": "2026-12-14T06:36:54.754814+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 11.772}
+{"timestamp": "2026-12-14T06:36:54.769811+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 10.936}
+{"timestamp": "2026-12-14T06:36:54.785818+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 11.728}
 ```
 
 
@@ -139,7 +139,7 @@ Band edges come from the Stage 2 cost sweep: the upper edge is the cost-optimal 
 The 5 percent minority-class threshold is configurable because cancellation is naturally a rare event, and a strict threshold could wrongly reject a valid dataset with a lower cancellation rate.
 
 ### Latency
-Across 200 simulated requests the latency was P50 12.06 ms, P95 16.37 ms and P99 18.14 ms, with 0 errors. P99 matters more than the average because it is what the slowest 1 percent of customers experience, and an average can hide those occasional delays.
+Across 200 simulated requests the latency was P50 12.28 ms, P95 16.64 ms and P99 18.53 ms, with 0 errors. P99 matters more than the average because it is what the slowest 1 percent of customers experience, and an average can hide those occasional delays.
 
 ### Drift and the retraining rule
 Without the shift, no input showed drift: every PSI was below 0.1 (the largest was 0.0031 for `distance_km`). In the shifted copy, `distance_km` (PSI 4.89) and weather (PSI 0.2326, heavy rain raised from about 8 to 25 percent) both showed significant drift, and the other inputs did not move.

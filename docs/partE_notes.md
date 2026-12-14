@@ -2,7 +2,7 @@
 The 5 percent minority-class threshold is configurable because cancellation is naturally a rare event, and a strict threshold could wrongly reject a valid dataset with a lower cancellation rate.
 
 ### Latency
-Across 200 simulated requests the latency was P50 12.06 ms, P95 16.37 ms and P99 18.14 ms, with 0 errors. P99 matters more than the average because it is what the slowest 1 percent of customers experience, and an average can hide those occasional delays.
+Across 200 simulated requests the latency was P50 12.28 ms, P95 16.64 ms and P99 18.53 ms, with 0 errors. P99 matters more than the average because it is what the slowest 1 percent of customers experience, and an average can hide those occasional delays.
 
 ### Drift and the retraining rule
 Without the shift, no input showed drift: every PSI was below 0.1 (the largest was 0.0031 for `distance_km`). In the shifted copy, `distance_km` (PSI 4.89) and weather (PSI 0.2326, heavy rain raised from about 8 to 25 percent) both showed significant drift, and the other inputs did not move.

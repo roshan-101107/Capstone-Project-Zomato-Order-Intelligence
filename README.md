@@ -28,6 +28,7 @@ Set the import path and the stub switch once per terminal. PowerShell: `$env:PYT
 | Data | `python data/generate_data.py` | 12400 rows, 12000 unique order ids, 400 duplicates |
 | A: clean, split, impute | `python scripts/partA_clean_and_audit.py` | cleaned row count 11960; train 9568, test 2392 |
 | A: EDA and tests | `python scripts/partA_eda_tests_report.py` | wrote sections 6 to 9 into the report |
+| B1: baseline and rank check | python scripts/partB_eta.py | baseline RMSE 14.75, rank 31 equals 31 columns |.
 | B1: linear models | `python scripts/partB_eta_linear.py` | linear regression CV RMSE 5.416; Lasso, Ridge, ElasticNet and kNN tables |
 | B1: tree models | `python scripts/partB_eta_trees.py` | experiment log now has 13 runs |
 | B1: final ETA model | `python scripts/partB_eta_final.py` | FINAL test RMSE 5.584, 62.1 percent better than baseline |
@@ -53,6 +54,7 @@ Set the import path and the stub switch once per terminal. PowerShell: `$env:PYT
 
 ## How to run the API
 ## User interfaces (optional, not part of the graded API)
+- Before using the support chat in either app, build the search index once with `python scripts/partD_build_index.py` (it needs internet the first time to download the small embedding models); without it the chat answers every question with the refusal sentence.
 
 Both apps run only on your own machine, load the saved models and data directly, and upload nothing. No screenshots or images are stored in the repository.
 

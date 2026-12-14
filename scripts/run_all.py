@@ -16,6 +16,7 @@ STEPS = [
     ("data", "generate data", ["data/generate_data.py"], 0, False, 12),
     ("A", "clean, split, impute", ["scripts/partA_clean_and_audit.py"], 0, False, 30),
     ("A", "EDA and tests", ["scripts/partA_eda_tests_report.py"], 0, False, 12),
+    ("B", "ETA baseline, features and rank check", ["scripts/partB_eta.py"], 0, False, 14),
     ("B", "ETA linear models", ["scripts/partB_eta_linear.py"], 0, True, 40),
     ("B", "ETA tree models", ["scripts/partB_eta_trees.py"], 0, True, 40),
     ("B", "ETA final model", ["scripts/partB_eta_final.py"], 0, False, 40),

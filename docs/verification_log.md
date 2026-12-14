@@ -1,6 +1,6 @@
 # Verification log
 
-Run on 12 December 2026 with Python 3.12.10 on Windows. Free-path choices: the language model was replaced by the deterministic stub (USE_STUB=1), embeddings all-MiniLM-L6-v2, cross-encoder ms-marco-MiniLM-L-6-v2, ChromaDB in-process.
+Run on 14 December 2026 with Python 3.12.10 on Windows. Free-path choices: the language model was replaced by the deterministic stub (USE_STUB=1), embeddings all-MiniLM-L6-v2, cross-encoder ms-marco-MiniLM-L-6-v2, ChromaDB in-process.
 
 Each section shows the command, its exit status and its output. Long outputs show the last lines only.
 
@@ -39,6 +39,20 @@ Command: `python scripts/partA_eda_tests_report.py`  |  exit status: 0
 ```
 skew table, correlations, quality table and four tests computed
 wrote sections 6 to 9 into reports/partA_data_audit.md
+```
+
+
+## ETA baseline, features and rank check
+
+Command: `python scripts/partB_eta.py`  |  exit status: 0
+
+```
+baseline prediction (training mean): 53.917
+baseline test RMSE: 14.75
+target: final test RMSE must be at most 10.325
+numeric columns: 13 | categorical columns: 5
+design matrix columns: 30
+rank with intercept: 31 | columns with intercept: 31
 ```
 
 
@@ -457,30 +471,30 @@ API and offline predictions agree within 1e-9 for 5 test rows
 injection attempt refused: I can't help with that request.
 ALL API CHECKS PASSED
 requests: 200 | errors: 0
-latency ms: P50 12.02 | P95 16.76 | P99 19.61 | mean 12.73
+latency ms: P50 11.80 | P95 16.27 | P99 19.15 | mean 12.33
 share of the last 100 cancel-risk predictions that were flagged: 0.24
 
 20 sample log lines:
-{"timestamp": "2026-12-12T06:12:26.004641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 15.823}
-{"timestamp": "2026-12-12T06:12:26.029641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 19.513}
-{"timestamp": "2026-12-12T06:12:26.046644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.771}
-{"timestamp": "2026-12-12T06:12:26.064645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 13.581}
-{"timestamp": "2026-12-12T06:12:26.082641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 12.931}
-{"timestamp": "2026-12-12T06:12:26.106644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 18.685}
-{"timestamp": "2026-12-12T06:12:26.123644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 12.633}
-{"timestamp": "2026-12-12T06:12:26.140645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 11.855}
-{"timestamp": "2026-12-12T06:12:26.155641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 10.922}
-{"timestamp": "2026-12-12T06:12:26.171645+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 12.427}
-{"timestamp": "2026-12-12T06:12:26.187642+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 10.796}
-{"timestamp": "2026-12-12T06:12:26.203641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 11.595}
-{"timestamp": "2026-12-12T06:12:26.219644+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 11.357}
-{"timestamp": "2026-12-12T06:12:26.235641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 11.747}
-{"timestamp": "2026-12-12T06:12:26.254641+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 14.94}
-{"timestamp": "2026-12-12T06:12:26.271641+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 11.946}
-{"timestamp": "2026-12-12T06:12:26.286645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 10.838}
-{"timestamp": "2026-12-12T06:12:26.303644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 11.824}
-{"timestamp": "2026-12-12T06:12:26.318645+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 10.77}
-{"timestamp": "2026-12-12T06:12:26.335644+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 11.88}
+{"timestamp": "2026-12-14T06:36:54.472783+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 50.21, "confidence": 0.8, "latency_ms": 10.983}
+{"timestamp": "2026-12-14T06:36:54.491784+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6841, "latency_ms": 14.357}
+{"timestamp": "2026-12-14T06:36:54.507789+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 57.517, "confidence": 0.8, "latency_ms": 11.333}
+{"timestamp": "2026-12-14T06:36:54.523789+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9706, "latency_ms": 12.194}
+{"timestamp": "2026-12-14T06:36:54.540792+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 58.013, "confidence": 0.8, "latency_ms": 12.114}
+{"timestamp": "2026-12-14T06:36:54.560791+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.9094, "latency_ms": 15.12}
+{"timestamp": "2026-12-14T06:36:54.575796+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 78.086, "confidence": 0.8, "latency_ms": 10.956}
+{"timestamp": "2026-12-14T06:36:54.591797+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6057, "latency_ms": 12.03}
+{"timestamp": "2026-12-14T06:36:54.606801+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 59.089, "confidence": 0.8, "latency_ms": 10.711}
+{"timestamp": "2026-12-14T06:36:54.622797+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7411, "latency_ms": 11.696}
+{"timestamp": "2026-12-14T06:36:54.637800+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 60.191, "confidence": 0.8, "latency_ms": 10.893}
+{"timestamp": "2026-12-14T06:36:54.655800+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8933, "latency_ms": 13.481}
+{"timestamp": "2026-12-14T06:36:54.670805+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.859, "confidence": 0.8, "latency_ms": 10.747}
+{"timestamp": "2026-12-14T06:36:54.687804+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8369, "latency_ms": 12.113}
+{"timestamp": "2026-12-14T06:36:54.702808+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 43.308, "confidence": 0.8, "latency_ms": 10.784}
+{"timestamp": "2026-12-14T06:36:54.718810+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5358, "latency_ms": 12.023}
+{"timestamp": "2026-12-14T06:36:54.737808+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 41.463, "confidence": 0.8, "latency_ms": 14.753}
+{"timestamp": "2026-12-14T06:36:54.754814+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.6653, "latency_ms": 11.772}
+{"timestamp": "2026-12-14T06:36:54.769811+00:00", "model_version": "eta-4ba71099", "endpoint": "/predict/eta", "prediction": 61.731, "confidence": 0.8, "latency_ms": 10.936}
+{"timestamp": "2026-12-14T06:36:54.785818+00:00", "model_version": "cancel-07bbdfc2", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.6312, "latency_ms": 11.728}
 wrote reports/partE_a_latency.md
 ```
 
