@@ -206,8 +206,11 @@ def order_form(prefix):
     a, b = st.columns(2)
     city = a.selectbox("City", CITIES, index=1, key=f"{prefix}_city")
     items = b.number_input("Items", 1, 100, 4, key=f"{prefix}_items")
+    tier = int(rest.loc[rest["restaurant_id"] == rid, "price_tier"].iloc[0])
+    value = float(round(items * 190 * (1 + 0.15 * (tier - 1))))
     a, b = st.columns(2)
-    value = a.number_input("Order value (INR)", 50.0, 100000.0, 711.0, key=f"{prefix}_value")
+    a.metric("Estimated order value", f"INR {value:,.0f}")
+    a.caption(f"Worked out from {items} items and price tier {tier} (about INR 190 per item at tier 1). Not editable.")
     dist = b.number_input("Restaurant distance (km)", 0.1, 200.0, 2.7, key=f"{prefix}_dist")
     a, b = st.columns(2)
     load = a.number_input("Rider load (orders already assigned)", 0.0, 10.0, 2.0, step=1.0, key=f"{prefix}_load")
@@ -215,7 +218,7 @@ def order_form(prefix):
     weather = st.radio("Weather", list(WEATHER), horizontal=True, key=f"{prefix}_weather")
     pay = st.radio("Payment mode", list(PAY), horizontal=True, key=f"{prefix}_pay")
     return {"restaurant_id": int(rid), "order_ts": f"{day:%Y-%m-%d} {tm:%H:%M}", "city": city, "items": int(items),
-            "order_value_inr": float(value), "distance_km": float(dist), "rider_load": float(load),
+            "order_value_inr": value, "distance_km": float(dist), "rider_load": float(load),
             "weather": WEATHER[weather], "payment_mode": PAY[pay], "promo_used": 1 if promo == "Yes" else 0}
 
 

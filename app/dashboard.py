@@ -16,9 +16,7 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import average_precision_score
 from sklearn.preprocessing import StandardScaler
 
-from app.rag import answer
-from guardrails.input_guard import BLOCK_MESSAGE, check_input, harmful_check
-from guardrails.output_guard import sanitize_output
+
 from src.features import build_features  # noqa: F401  (needed to load the pipelines)
 from src.recommender import fit_model, top_n
 
@@ -70,7 +68,7 @@ def band(p, thr):
 eta_pipe, cancel_pipe, thr = load_models()
 test = scored_test()
 tabs = st.tabs(["Overview", "Orders and risk", "Predict an order", "Customers", "Anomalies",
-                "Recommendations", "Support chat", "Reports"])
+                "Recommendations", "Reports"])
 
 # ---------------- Overview ----------------
 with tabs[0]:
@@ -193,30 +191,10 @@ with tabs[5]:
     top = pd.DataFrame(top_n(m, user - 1), columns=["restaurant_id", "predicted_rating"])
     st.dataframe(top.merge(rest, on="restaurant_id", how="left"), use_container_width=True)
 
-# ---------------- Support chat ----------------
-with tabs[6]:
-    st.caption("Runs the input guard, the harmful-content policy, retrieval with both guardrails and the output guard.")
-    if "chat" not in st.session_state:
-        st.session_state.chat = []
-    for who, text in st.session_state.chat:
-        st.chat_message(who).write(text)
-    q = st.chat_input("Ask a policy question")
-    if q:
-        st.chat_message("user").write(q)
-        gi, hc = check_input(q), harmful_check(q)
-        if gi["blocked"]:
-            reply, note = BLOCK_MESSAGE, "input guard blocked"
-        elif hc["category"] != "none":
-            reply, note = hc["message"], f"harmful-content policy: {hc['category']}"
-        else:
-            r = answer(q)
-            reply = sanitize_output(r["answer"])
-            note = f"refused: {r['refused']} | sources: {r['sources']} | top similarity: {r['top_similarity']}"
-        st.chat_message("assistant").write(reply + f"\n\n*{note}*")
-        st.session_state.chat += [("user", q), ("assistant", reply + f"\n\n*{note}*")]
+
 
 # ---------------- Reports ----------------
-with tabs[7]:
+with tabs[6]:
     files = sorted(glob.glob("reports/part*.md")) + [f for f in ["docs/verification_log.md"] if os.path.exists(f)]
     pick = st.selectbox("Report", files)
     st.markdown(open(pick, encoding="utf-8").read())
